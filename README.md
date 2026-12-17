@@ -2,6 +2,10 @@
 
 An experimental Linux host for Parsec clients, based on [Lowlat](https://github.com/nomi-san/lowlat). Includes a native GTK control panel inspired by [OpenParsec for iPadOS](https://github.com/hugeBlack/OpenParsec).
 
+## New in 0.2.0
+
+Dual streaming targets DP-1 and HDMI-A-1 (HDMI-1 in GNOME). Set each stream’s FPS, bitrate and codec in the English or French GTK panel, or choose a single-screen profile. See [release notes and limitations](RELEASE-0.2.0.md) for AltGr, custom modes and upgrade guidance.
+
 ## What it does
 
 - Capture the desktop through DRM/Vulkan and encode with hardware H.264 or HEVC.
@@ -16,17 +20,17 @@ This version uses Parsec services and requires a Parsec account. Use the officia
 
 The guided installer targets **Ubuntu 24.04–26.x on x86_64**, with a graphical session and systemd. GPU drivers must already provide Vulkan and a supported hardware encoder. This is experimental: the installer accepts these Ubuntu versions, but that does not establish compatibility with every GPU or desktop combination.
 
-1. Download the [0.1.1 archive](https://github.com/cottarts/Open-Parsec-for-Linux/releases/download/v0.1.1/open-parsec-0.1.1-linux-x86_64.tar.gz) and [SHA256SUMS](SHA256SUMS) into the same directory.
+1. Download the [0.2.0 archive](https://github.com/cottarts/Open-Parsec-for-Linux/raw/main/open-parsec-0.2.0-linux-x86_64.tar.gz) and [SHA256SUMS](SHA256SUMS) into the same directory.
 2. Verify, extract and check the platform:
 
 ```sh
 sha256sum -c SHA256SUMS
-tar -xzf open-parsec-0.1.1-linux-x86_64.tar.gz
-cd open-parsec-0.1.1
+tar -xzf open-parsec-0.2.0-linux-x86_64.tar.gz
+cd open-parsec-0.2.0
 ./install.sh --check
 ```
 
-3. From a terminal in your desktop session, run `./install.sh` as your normal user. It asks for sudo when needed, installs dependencies, guides Parsec sign-in and enables the host service and session interface. Binaries are included; a Rust compiler is not required for this archive.
+3. The installer authorizes the active local installer account to apply settings, change display modes and control the host service without another password prompt through Polkit. Applying settings disconnects clients. From a terminal in your desktop session, run `./install.sh` as your normal user. It asks for sudo when needed, installs dependencies, guides Parsec sign-in and enables the host service and session interface. Binaries are included; a Rust compiler is not required for this archive.
 
 The checksum detects changes or download corruption; it is not an independent proof of publisher identity. The installer does not replace GPU drivers or enable desktop auto-login.
 
@@ -36,7 +40,7 @@ See [installation and troubleshooting](docs/INSTALL.md) before installation, and
 
 Closing the interface keeps its indicator active. Quitting the interface leaves the host service running. Use the launcher or the indicator's **Show Open Parsec** action to reopen the window.
 
-**This repository distributes an archive.** The application source, bundled binaries and upstream documentation are inside it; cloning this repository alone does not create an application source checkout. After extracting, run these commands from `open-parsec-0.1.1`:
+**This repository distributes an archive.** The application source, bundled binaries and upstream documentation are inside it; cloning this repository alone does not create an application source checkout. After extracting, run these commands from `open-parsec-0.2.0`:
 
 ```sh
 python3 apps/control/desktop_app.py
@@ -54,7 +58,7 @@ python3 -m unittest discover -s tests
 
 See [contributing](CONTRIBUTING.md) for safe reports and packaging changes.
 
-See [0.1.1 changes and validation](CHANGELOG.md) and [Linux client decoder compatibility](docs/CLIENT-COMPATIBILITY.md).
+See [0.2.0 changes and validation](CHANGELOG.md) and [Linux client decoder compatibility](docs/CLIENT-COMPATIBILITY.md).
 
 ## Licenses
 

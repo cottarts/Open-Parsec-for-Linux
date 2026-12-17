@@ -1,6 +1,6 @@
 # Installation and troubleshooting
 
-Follow the [README](../README.md#install) to download and verify the archive. Run installer commands from the extracted `open-parsec-0.1.0` directory, as a normal user in an active graphical session.
+Follow the [README](../README.md#install) to download and verify the archive. Run installer commands from the extracted `open-parsec-0.2.0` directory, as a normal user in an active graphical session.
 
 ## Before installing
 
