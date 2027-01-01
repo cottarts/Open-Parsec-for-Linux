@@ -1,3 +1,17 @@
+# 0.6.6 — 2027-01-01
+
+Linux host and desktop app.
+
+- Ask before a guest joins. Without an answer within 30 seconds, or when no interface is running, the guest is refused ([#2](https://github.com/cottarts/Open-Parsec-for-Linux/issues/2)).
+- Leave applications such as Discord out of the sound guests hear ([#2](https://github.com/cottarts/Open-Parsec-for-Linux/issues/2)).
+- Receive a guest's microphone on a Linux host, off by default ([#3](https://github.com/cottarts/Open-Parsec-for-Linux/issues/3)).
+- Delete screen modes from the list on a Linux host, and keep the refresh rate when the resolution changes.
+- The desktop app's Host page works with the Linux host.
+
+## Validation and limits
+
+Guest approval is tested with a simulated guest and a local signaling server. Linux sound features are tested against a live PipeWire session. The guest microphone and leaving Discord out on Windows have not been verified in a full remote session. The display limits of 0.2.0 still apply.
+
 # 0.2.0 — 2026-12-17
 
 ## Dual displays and AltGr support
