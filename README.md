@@ -1,25 +1,24 @@
-<img src="docs/images/0.6.6/banner.png" alt="Open Parsec 0.6.6: what’s new" width="100%">
+<img src="docs/images/0.6.7/banner.png" alt="Open Parsec 0.6.7: on Linux, the app and the host now come in a single file" width="100%">
 
 # Open Parsec for Linux
 
-Remote desktop for your own computers, in two parts. Both are experimental.
+Remote desktop for your own computers. One app, for Windows and Ubuntu, that connects to your computers and shares the one it runs on. Experimental.
 
-| | What it is | Version |
-|---|---|---|
-| **[Desktop app](#desktop-app)** | Connects to your computers, from Windows or Linux. On Windows it can also host. | [0.6.6](https://github.com/cottarts/Open-Parsec-for-Linux/releases/tag/v0.6.6) |
-| **[Linux host](#linux-host)** | Shares an Ubuntu computer with Parsec clients. | [0.6.6](https://github.com/cottarts/Open-Parsec-for-Linux/releases/tag/v0.6.6) |
-
-## Desktop app
+## The app
 
 <img src="docs/images/0.6.6/computers.png" alt="The Computers page with three computers" width="100%">
 
-### Download 0.6.6
+### Download 0.6.7
 
-- **Windows:** [installer](https://github.com/cottarts/Open-Parsec-for-Linux/releases/download/v0.6.6/OpenParsec-0.6.6-setup.exe) or [zip, no installation](https://github.com/cottarts/Open-Parsec-for-Linux/releases/download/v0.6.6/OpenParsec-0.6.6-windows.zip). The files are not signed, so Windows may show a warning.
-- **Linux x86_64:** [archive](https://github.com/cottarts/Open-Parsec-for-Linux/releases/download/v0.6.6/OpenParsec-0.6.6-linux-x86_64.tar.gz). Run the [`chrome-sandbox` commands](https://github.com/cottarts/Open-Parsec-for-Linux/releases/tag/v0.6.6) before the first start.
-- [Checksums](https://github.com/cottarts/Open-Parsec-for-Linux/releases/download/v0.6.6/OpenParsec-0.6.6-SHA256SUMS.txt)
+- **Windows:** [installer](https://github.com/cottarts/Open-Parsec-for-Linux/releases/download/v0.6.7/OpenParsec-0.6.7-setup.exe) or [zip, no installation](https://github.com/cottarts/Open-Parsec-for-Linux/releases/download/v0.6.7/OpenParsec-0.6.7-windows.zip). The files are not signed, so Windows may show a warning.
+- **Ubuntu 24.04 to 26.04, x86_64:** [package](https://github.com/cottarts/Open-Parsec-for-Linux/releases/download/v0.6.7/OpenParsec-0.6.7-linux-amd64.deb), the app and the host together. See [how to install it](#install-on-ubuntu).
+- [Checksums](https://github.com/cottarts/Open-Parsec-for-Linux/releases/download/v0.6.7/OpenParsec-0.6.7-SHA256SUMS.txt)
 
 ### What's new
+
+**One install on Linux.** The app and the host come in one package. Sign in once in the app, and the computer is shared with your account.
+
+From 0.6.6:
 
 **Accept or refuse each guest.** Open Parsec asks before anyone else joins. Without an answer within 30 seconds, the guest is refused.
 
@@ -42,7 +41,7 @@ Remote desktop for your own computers, in two parts. Both are experimental.
 ### Good to know
 
 - Hosting on Windows needs an NVIDIA graphics card.
-- On Linux, the app connects to other computers. Its Host page needs the 0.6.6 Linux host.
+- The Linux package is for Ubuntu. On other distributions, the [0.6.6 archive](https://github.com/cottarts/Open-Parsec-for-Linux/releases/tag/v0.6.6) of the app still connects to other computers.
 - On Windows, leaving an application out of the sound needs Windows 10 version 2004 or later, one application at a time.
 - Anyone who connects through your private relay comes in as the owner, without being asked about. The relay is not encrypted. Use it on a trusted network or through a VPN, and do not open its port to the internet.
 - Signing in to a Parsec account uses their service through an unofficial app, so check their terms first.
@@ -52,9 +51,7 @@ Remote desktop for your own computers, in two parts. Both are experimental.
 
 An experimental Linux host for Parsec clients, based on [Lowlat](https://github.com/nomi-san/lowlat). Includes a native GTK control panel inspired by [OpenParsec for iPadOS](https://github.com/hugeBlack/OpenParsec).
 
-### New in 0.6.6
-
-Guest approval, applications left out of the sound, the guest microphone, and screen modes you can delete from the list. **Guest approval is on after an upgrade**: if your computer takes guests with nobody at the desk, turn off **Ask me before a guest joins**. See the [changelog](CHANGELOG.md).
+**Guest approval is on by default**, also after an upgrade: if your computer takes guests with nobody at the desk, turn off **Ask me before a guest joins**. See the [changelog](CHANGELOG.md).
 
 ### Two screens
 
@@ -68,51 +65,40 @@ Dual streaming targets DP-1 and HDMI-A-1 (HDMI-1 in GNOME). Set each stream’s 
 - Keep a GNOME panel indicator available when the window closes.
 - Switch resolution through GNOME Mutter and remember DING desktop file positions.
 
-The host uses Parsec services and requires a Parsec account. It only receives connections: to reach other computers, use the desktop app above or the official client. PipeWire capture, AV1 and special DING icons are not supported.
+The host uses Parsec services and requires a Parsec account. PipeWire capture, AV1 and special DING icons are not supported.
 
-### Install
+### Install on Ubuntu
 
-The guided installer targets **Ubuntu 24.04–26.x on x86_64**, with a graphical session and systemd. GPU drivers must already provide Vulkan and a supported hardware encoder. This is experimental: the installer accepts these Ubuntu versions, but that does not establish compatibility with every GPU or desktop combination.
+The package targets **Ubuntu 24.04 to 26.04 on x86_64**, with a graphical session. GPU drivers must already provide Vulkan and a supported hardware encoder. This is experimental: it does not establish compatibility with every GPU or desktop combination.
 
-1. Download the [0.6.6 host archive](https://github.com/cottarts/Open-Parsec-for-Linux/releases/download/v0.6.6/OpenParsec-0.6.6-linux-host-x86_64.tar.gz) and [checksums](https://github.com/cottarts/Open-Parsec-for-Linux/releases/download/v0.6.6/OpenParsec-0.6.6-SHA256SUMS.txt) into the same directory.
-2. Verify, extract and check the platform:
-
-```sh
-sha256sum --ignore-missing -c OpenParsec-0.6.6-SHA256SUMS.txt
-tar -xzf OpenParsec-0.6.6-linux-host-x86_64.tar.gz
-cd open-parsec-0.6.6
-./install.sh --check
-```
-
-3. The installer authorizes the active local installer account to apply settings, change display modes and control the host service without another password prompt through Polkit. Applying settings disconnects clients. From a terminal in your desktop session, run `./install.sh` as your normal user. It asks for sudo when needed, installs dependencies, guides Parsec sign-in and enables the host service and session interface. Binaries are included; a Rust compiler is not required for this archive.
-
-The checksum detects changes or download corruption; it is not an independent proof of publisher identity. The installer does not replace GPU drivers or enable desktop auto-login.
-
-See [installation and troubleshooting](docs/INSTALL.md) before installation, and [security guidance](SECURITY.md) before sharing logs.
-
-### Use and develop
-
-Closing the interface keeps its indicator active. Quitting the interface leaves the host service running. Use the launcher or the indicator's **Show Open Parsec** action to reopen the window.
-
-**This repository distributes the host as an archive.** The host source, bundled binaries and upstream documentation are inside it; cloning this repository alone does not create an application source checkout. After extracting, run these commands from `open-parsec-0.6.6`:
+1. Download the [package](https://github.com/cottarts/Open-Parsec-for-Linux/releases/download/v0.6.7/OpenParsec-0.6.7-linux-amd64.deb).
+2. Open it and choose **Install**, or run this in the download folder:
 
 ```sh
-python3 apps/control/desktop_app.py
-python3 -m unittest discover -s tests/openparsec
+sudo apt install ./OpenParsec-0.6.7-linux-amd64.deb
 ```
 
-For a panel-only launch, add `--background`. The optional local web panel starts with `./open-parsec web --port 47990` and requires its terminal PIN. Read the archive's `README.lowlat.md` and `docs/` for architecture and source-build details.
+3. Open **Open Parsec** from the menu and sign in. This computer is then shared with your account, and only with you until you turn guest access on.
 
-Repository packaging checks, requiring only Python 3:
+The host starts with the computer, and the app with your session. Signing out of the app stops sharing. The package lets the account that owns the desktop apply settings, change display modes and control the host service without another password prompt, through Polkit. It does not replace GPU drivers or enable desktop auto-login.
 
-```sh
-python3 scripts/verify_archive.py
-python3 -m unittest discover -s tests
-```
+Coming from the 0.6.6 host archive, install the package over it: your account and settings are kept. A host you customized through a systemd override is left as it is.
+
+See [installation and troubleshooting](docs/INSTALL.md), and [security guidance](SECURITY.md) before sharing logs.
+
+### Source
+
+The host program is the same as in 0.6.6. Its source, tests and upstream documentation are in the [0.6.6 host archive](https://github.com/cottarts/Open-Parsec-for-Linux/releases/download/v0.6.6/OpenParsec-0.6.6-linux-host-x86_64.tar.gz); the scripts changed in 0.6.7 are readable in the package, under `/usr/lib/open-parsec/host`.
 
 See [contributing](CONTRIBUTING.md) for safe reports and packaging changes.
 
 See [changes and validation](CHANGELOG.md) and [Linux client decoder compatibility](docs/CLIENT-COMPATIBILITY.md).
+
+## Thanks
+
+- [Tanju42](https://github.com/Tanju42), for the AltGr diagnosis, patch and tests ([#1](https://github.com/cottarts/Open-Parsec-for-Linux/issues/1)) and the [guest microphone](https://github.com/Tanju42/open-parsec-mic-passthrough) ([#3](https://github.com/cottarts/Open-Parsec-for-Linux/issues/3)).
+- [GabysDreemurr](https://github.com/GabysDreemurr), for the idea of guest requests and calls without an echo ([#2](https://github.com/cottarts/Open-Parsec-for-Linux/issues/2)).
+- [Lowlat](https://github.com/nomi-san/lowlat), which the host is based on, and [OpenParsec for iPadOS](https://github.com/hugeBlack/OpenParsec), which inspired the interface.
 
 ## Licenses
 

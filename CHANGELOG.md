@@ -1,6 +1,16 @@
+# 0.6.7 — 2027-01-01
+
+- One Ubuntu package installs the app and the Linux host together, with their dependencies.
+- Signing in to the app signs the Linux host in too; signing out stops sharing.
+- Windows: same features as 0.6.6.
+
+## Validation and limits
+
+Installing is tested on clean Ubuntu 24.04 and 26.04 systems in containers; upgrading, removing and moving from the 0.6.6 host on one of the two, without a real account or screen. A complete remote session with a host installed by this package has not been verified.
+
 # 0.6.6 — 2027-01-01
 
-Linux host and desktop app.
+Linux host and desktop app. Thanks to @Tanju42 for the guest microphone and to @GabysDreemurr for the idea of guest requests and calls without an echo.
 
 - Ask before a guest joins. Without an answer within 30 seconds, or when no interface is running, the guest is refused ([#2](https://github.com/cottarts/Open-Parsec-for-Linux/issues/2)).
 - Leave applications such as Discord out of the sound guests hear ([#2](https://github.com/cottarts/Open-Parsec-for-Linux/issues/2)).

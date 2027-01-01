@@ -1,16 +1,16 @@
 # Installation and troubleshooting
 
-Follow the [README](../README.md#install) to download and verify the archive. Run installer commands from the extracted `open-parsec-0.6.6` directory, as a normal user in an active graphical session.
+Follow the [README](../README.md#install-on-ubuntu) to install the package.
 
-## Before installing
+To check the download first, put the [checksums](https://github.com/cottarts/Open-Parsec-for-Linux/releases/download/v0.6.7/OpenParsec-0.6.7-SHA256SUMS.txt) next to it:
 
 ```sh
-./install.sh --check
+sha256sum --ignore-missing -c OpenParsec-0.6.7-SHA256SUMS.txt
 ```
 
-This check reports platform and bundled-binary availability without installing dependencies or changing services. It is not a full GPU or streaming test. The installer requires Ubuntu 24.04–26.x, x86_64, sudo, apt, systemd, Python 3 and a desktop D-Bus session. Other distributions need manual adaptation.
+## What the package does
 
-The installation uses system-wide paths and sudo: it installs packages and helpers, stores host configuration under `/etc/openparsec`, enables `open-parsecd.service`, and adds a per-user session service and desktop integration. Sign-in happens in a terminal. Do not run the complete installer as root or from a headless SSH session.
+It installs the app under `/usr/lib/open-parsec` and the host under `/opt/open-parsec`, keeps the host configuration in `/etc/openparsec`, enables `open-parsecd.service`, and adds a session service and a sound service for the account that owns the desktop. The app starts with the session.
 
 Keep your existing GPU drivers. Vulkan and hardware encoding must work on the host. GNOME display-mode integration relies on Mutter; custom EDID installation is outside this guide. Remote access still depends on the host being awake and network connectivity.
 
@@ -31,20 +31,16 @@ journalctl --user -u open-parsec-session.service -n 100 --no-pager
 
 Inspect output locally before sharing: remove tokens, account details, hostnames, IP addresses and personal paths. Never upload `/etc/openparsec/session.env` or an unfiltered configuration directory.
 
-If sign-in expired, rerun `sudo open-parsec-login --install` from a terminal. This changes saved authentication; only do it when authentication is the problem. If the panel closes but hosting continues, that is expected: the service runs separately from the interface.
+If sign-in expired, sign out of the app and in again.
 
 ## Remove the application
 
-These commands modify the installation. Run them from the extracted archive only when you intend to uninstall:
-
 ```sh
-sudo sh scripts/uninstall-openparsec.sh
-systemctl --user disable --now open-parsec-session.service open-parsec-audio.service
-rm -f ~/.config/autostart/org.openparsec.Desktop.desktop
+sudo apt remove open-parsec
 ```
 
-Configuration and authentication files may remain under `/etc/openparsec` and `~/.config/openparsec`. Review them before removing them separately. Uninstalling the application does not revoke a session on Parsec's servers.
+The host's account and settings stay in `/etc/openparsec`; `sudo apt purge open-parsec` removes them too. Your own settings stay in `~/.config/openparsec`. Removing the application does not revoke a session on Parsec's servers: sign out of the app first.
 
 ## Source builds
 
-Source is included in the archive. Read its `README.lowlat.md`, `Cargo.toml`, `rust-toolchain.toml` and `scripts/build-openparsec.sh` before building. A source build needs Rust and native build dependencies; the bundled binary installation does not.
+The host source is in the [0.6.6 host archive](https://github.com/cottarts/Open-Parsec-for-Linux/releases/tag/v0.6.6). Read its `README.lowlat.md`, `Cargo.toml`, `rust-toolchain.toml` and `scripts/build-openparsec.sh` before building. A source build needs Rust and native build dependencies; the bundled binary installation does not.
