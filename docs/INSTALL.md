@@ -1,6 +1,6 @@
 # Installation and troubleshooting
 
-Follow the [README](../README.md#install) to download and verify the archive. Run installer commands from the extracted `open-parsec-0.3.0` directory, as a normal user in an active graphical session.
+Follow the [README](../README.md#install) to download and verify the archive. Run installer commands from the extracted `open-parsec-0.2.0` directory, as a normal user in an active graphical session.
 
 ## Before installing
 
@@ -39,7 +39,7 @@ These commands modify the installation. Run them from the extracted archive only
 
 ```sh
 sudo sh scripts/uninstall-openparsec.sh
-systemctl --user disable --now open-parsec-session.service open-parsec-audio.service
+systemctl --user disable --now open-parsec-session.service
 rm -f ~/.config/autostart/org.openparsec.Desktop.desktop
 ```
 

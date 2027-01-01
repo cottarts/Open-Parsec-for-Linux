@@ -7,7 +7,7 @@ Remote desktop for your own computers, in two parts. Both are experimental.
 | | What it is | Version |
 |---|---|---|
 | **[Desktop app](#desktop-app)** | Connects to your computers, from Windows or Linux. On Windows it can also host. | [0.6.6](https://github.com/cottarts/Open-Parsec-for-Linux/releases/tag/v0.6.6) |
-| **[Linux host](#linux-host)** | Shares an Ubuntu computer with Parsec clients. | [0.3.0](https://github.com/cottarts/Open-Parsec-for-Linux/releases/tag/v0.3.0) |
+| **[Linux host](#linux-host)** | Shares an Ubuntu computer with Parsec clients. | [0.2.0](https://github.com/cottarts/Open-Parsec-for-Linux/releases/tag/v0.2.0) |
 
 ## Desktop app
 
@@ -31,15 +31,12 @@ Remote desktop for your own computers, in two parts. Both are experimental.
 
 <img src="docs/images/0.6.6/session-resolution.png" alt="The Resolution menu with Host resolution, Client resolution and the list of sizes" width="100%">
 
-**A shorter list of screen modes on a Linux host.** Remove the resolutions and refresh rates you do not want. The full list can be put back.
-
-<img src="docs/images/0.6.6/host-modes.png" alt="The Host settings with one cross beside each resolution and refresh rate" width="100%">
-
 <sub>Screenshots of the 0.6.6 interface with demo computers and a drawn desktop.</sub>
 
 ### Good to know
 
 - Hosting on Windows needs an NVIDIA graphics card.
+- On Linux, the app connects to other computers. Its Host page does not work with the published Linux host yet: use the host's own control panel.
 - The private relay is not encrypted. Use it on a trusted network or through a VPN, and do not open its port to the internet.
 - Signing in to a Parsec account uses their service through an unofficial app, so check their terms first.
 - The app's source code is not in this repository.
@@ -48,9 +45,9 @@ Remote desktop for your own computers, in two parts. Both are experimental.
 
 An experimental Linux host for Parsec clients, based on [Lowlat](https://github.com/nomi-san/lowlat). Includes a native GTK control panel inspired by [OpenParsec for iPadOS](https://github.com/hugeBlack/OpenParsec).
 
-### New in 0.3.0
+### New in 0.2.0
 
-Accept or refuse each guest before they join, keep applications such as Discord out of the streamed sound, receive a guest's microphone, and delete screen modes from the list. Guest approval is on after an upgrade. See [release notes and limitations](RELEASE-0.3.0.md). Dual streaming still targets DP-1 and HDMI-A-1 (HDMI-1 in GNOME).
+Dual streaming targets DP-1 and HDMI-A-1 (HDMI-1 in GNOME). Set each stream’s FPS, bitrate and codec in the English or French GTK panel, or choose a single-screen profile. See [release notes and limitations](RELEASE-0.2.0.md) for AltGr, custom modes and upgrade guidance.
 
 ### What it does
 
@@ -66,13 +63,13 @@ The host uses Parsec services and requires a Parsec account. It only receives co
 
 The guided installer targets **Ubuntu 24.04–26.x on x86_64**, with a graphical session and systemd. GPU drivers must already provide Vulkan and a supported hardware encoder. This is experimental: the installer accepts these Ubuntu versions, but that does not establish compatibility with every GPU or desktop combination.
 
-1. Download the [0.3.0 archive](https://github.com/cottarts/Open-Parsec-for-Linux/raw/main/open-parsec-0.3.0-linux-x86_64.tar.gz) and [SHA256SUMS](SHA256SUMS) into the same directory.
+1. Download the [0.2.0 archive](https://github.com/cottarts/Open-Parsec-for-Linux/raw/main/open-parsec-0.2.0-linux-x86_64.tar.gz) and [SHA256SUMS](SHA256SUMS) into the same directory.
 2. Verify, extract and check the platform:
 
 ```sh
 sha256sum -c SHA256SUMS
-tar -xzf open-parsec-0.3.0-linux-x86_64.tar.gz
-cd open-parsec-0.3.0
+tar -xzf open-parsec-0.2.0-linux-x86_64.tar.gz
+cd open-parsec-0.2.0
 ./install.sh --check
 ```
 
@@ -86,7 +83,7 @@ See [installation and troubleshooting](docs/INSTALL.md) before installation, and
 
 Closing the interface keeps its indicator active. Quitting the interface leaves the host service running. Use the launcher or the indicator's **Show Open Parsec** action to reopen the window.
 
-**This repository distributes the host as an archive.** The host source, bundled binaries and upstream documentation are inside it; cloning this repository alone does not create an application source checkout. After extracting, run these commands from `open-parsec-0.3.0`:
+**This repository distributes the host as an archive.** The host source, bundled binaries and upstream documentation are inside it; cloning this repository alone does not create an application source checkout. After extracting, run these commands from `open-parsec-0.2.0`:
 
 ```sh
 python3 apps/control/desktop_app.py
@@ -104,7 +101,7 @@ python3 -m unittest discover -s tests
 
 See [contributing](CONTRIBUTING.md) for safe reports and packaging changes.
 
-See [0.3.0 changes and validation](CHANGELOG.md) and [Linux client decoder compatibility](docs/CLIENT-COMPATIBILITY.md).
+See [0.2.0 changes and validation](CHANGELOG.md) and [Linux client decoder compatibility](docs/CLIENT-COMPATIBILITY.md).
 
 ## Licenses
 
